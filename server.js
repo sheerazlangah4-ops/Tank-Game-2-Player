@@ -22,7 +22,7 @@ const hitWall = (x, y, r) => {
 /* ---------- HTTP: serves the game page ---------- */
 const server = http.createServer((req, res) => {
   if (req.url === '/health') { res.end('ok'); return; }
-  fs.readFile(path.join(__dirname, 'public', 'index.html'), (err, data) => {
+  fs.readFile(path.join(__dirname, 'index.html'), (err, data) => {
     if (err) { res.writeHead(500); res.end('index.html missing'); return; }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(data);
